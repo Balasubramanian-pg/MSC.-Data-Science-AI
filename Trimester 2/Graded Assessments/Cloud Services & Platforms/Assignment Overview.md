@@ -1,16 +1,16 @@
-Here is a clear, step-by-step action checklist for your AWS Serverless Data Processing Pipeline assignment, followed by a complete technical validation of the baseline Lambda script.
+﻿Here is a clear, step-by-step action checklist for your AWS Serverless Data Processing Pipeline assignment, followed by a complete technical validation of the baseline Lambda script.
 ### Part 1: Step-by-Step Action Checklist
 
 Keep all resources inside the **exact same AWS Region** (such as `us-east-1` or `ap-south-1`) so S3 event notifications, Lambda triggers, DynamoDB tables, and CloudWatch logs connect seamlessly.
 #### Step 1: IAM User Setup (Part A)
 
 1. Sign in to the AWS Console using your **Root User**, open **IAM → Users → Create user**, and set the username to **`Assignment`**.
-![[Pasted image 20261117223159.png]]
+![Pasted image 20261117223159.png](Assets/Pasted%20image%2020261117223159.png)
 2. Select **Provide user access to the AWS Management Console** → choose _I want to create an IAM user_ → set a custom password.
-    ![[Pasted image 20261117223247.png]]    
+    ![Pasted image 20261117223247.png](Assets/Pasted%20image%2020261117223247.png)    
 3. On the permissions step, select **Attach policies directly → Create policy → JSON**, paste a least-privilege policy granting only the permissions required for S3, Lambda, DynamoDB, CloudWatch Logs, and `iam:PassRole` (see JSON below), and attach it to `Assignment`:
     
-![[Pasted image 20261117223402.png]]
+![Pasted image 20261117223402.png](Assets/Pasted%20image%2020261117223402.png)
 
 ```JSON
 {
@@ -101,13 +101,13 @@ Keep all resources inside the **exact same AWS Region** (such as `us-east-1` or 
 ```
 
 4. **Take Screenshot 1 & 2:** Capture the `Assignment` user summary page (showing user details and console access) and the **Permissions** tab showing your attached policy.
-![[Pasted image 20261117223600.png]]![[Pasted image 20261117223659.png]]![[Pasted image 20261117223712.png]]![[Pasted image 20261117223739.png]]![[Pasted image 20261117223802.png]]![[Pasted image 20261117223954.png]]
+![Pasted image 20261117223600.png](Assets/Pasted%20image%2020261117223600.png)![Pasted image 20261117223659.png](Assets/Pasted%20image%2020261117223659.png)![Pasted image 20261117223712.png](Assets/Pasted%20image%2020261117223712.png)![Pasted image 20261117223739.png](Assets/Pasted%20image%2020261117223739.png)![Pasted image 20261117223802.png](Assets/Pasted%20image%2020261117223802.png)![Pasted image 20261117223954.png](Assets/Pasted%20image%2020261117223954.png)
 Created the Policy
-![[Pasted image 20261117224248.png]]
-![[Pasted image 20261117224303.png]]
+![Pasted image 20261117224248.png](Assets/Pasted%20image%2020261117224248.png)
+![Pasted image 20261117224303.png](Assets/Pasted%20image%2020261117224303.png)
 5. **Sign out of the Root account** completely and sign back in using the **IAM sign-in URL** with the `Assignment` user.
-    ![[Pasted image 20261117224403.png]]![[Pasted image 20261117224425.png]]![[Pasted image 20261117224454.png]]Successfully assigned Permission
-    ![[Pasted image 20261117224532.png]]
+    ![Pasted image 20261117224403.png](Assets/Pasted%20image%2020261117224403.png)![Pasted image 20261117224425.png](Assets/Pasted%20image%2020261117224425.png)![Pasted image 20261117224454.png](Assets/Pasted%20image%2020261117224454.png)Successfully assigned Permission
+    ![Pasted image 20261117224532.png](Assets/Pasted%20image%2020261117224532.png)
       
     
 
@@ -137,20 +137,20 @@ Created the Policy
 
 1. **DynamoDB (`Part C.3`):**
     - Open **DynamoDB → Tables → Create table**.
-        ![[Pasted image 20261117231017.png]]
+        ![Pasted image 20261117231017.png](Assets/Pasted%20image%2020261117231017.png)
     - **Table name:** `FileProcessingMetadata` (must match the script string character-for-character).        
     - **Partition key:** `file_name` (Type: **String**).
-        ![[Pasted image 20261117231148.png]]
+        ![Pasted image 20261117231148.png](Assets/Pasted%20image%2020261117231148.png)
     - Leave default settings and create the table. Confirm it initially has **0 items**.
-	    ![[Pasted image 20261117231231.png]]
+	    ![Pasted image 20261117231231.png](Assets/Pasted%20image%2020261117231231.png)
         
 2. **S3 (`Part C.1`):**
-      ![[Pasted image 20261117231346.png]]
+      ![Pasted image 20261117231346.png](Assets/Pasted%20image%2020261117231346.png)
     - Open **S3 → Create bucket** and enter a globally unique lowercase bucket name (e.g., `msc-dsai-pipeline-balasubramanianpg-2026`).
-        ![[Pasted image 20261117231436.png]]
+        ![Pasted image 20261117231436.png](Assets/Pasted%20image%2020261117231436.png)
     - Keep **Block all public access** enabled and create the bucket.
-        ![[Pasted image 20261117231517.png]]
-        ![[Pasted image 20261117231543.png]]
+        ![Pasted image 20261117231517.png](Assets/Pasted%20image%2020261117231517.png)
+        ![Pasted image 20261117231543.png](Assets/Pasted%20image%2020261117231543.png)
 ```embed
 title: "Amazon Web Services Sign-In"
 image: ""
@@ -159,23 +159,23 @@ url: "https://591019227611-vpri7pt6.ap-southeast-2.console.aws.amazon.com/s3/buc
 favicon: ""
 ```
 
-![[Pasted image 20261117231723.png]]
+![Pasted image 20261117231723.png](Assets/Pasted%20image%2020261117231723.png)
 
 
 3. **Lambda (`Part C.2`):**
     - Open **Lambda → Create function → Author from scratch**.
-        ![[Pasted image 20261117231808.png]]![[Pasted image 20261117232235.png]]
+        ![Pasted image 20261117231808.png](Assets/Pasted%20image%2020261117231808.png)![Pasted image 20261117232235.png](Assets/Pasted%20image%2020261117232235.png)
     - **Function name:** `ProcessCSVMetadata` | **Runtime:** `Python 3.12` (or `3.11`).
-      ![[Pasted image 20261117232321.png]]
+      ![Pasted image 20261117232321.png](Assets/Pasted%20image%2020261117232321.png)
     - Under _Change default execution role_, select **Create a new role with basic Lambda permissions** (this automatically grants CloudWatch Logs permissions).
-      ![[Pasted image 20261117232629.png]]
-		![[Pasted image 20261117232956.png]]
+      ![Pasted image 20261117232629.png](Assets/Pasted%20image%2020261117232629.png)
+		![Pasted image 20261117232956.png](Assets/Pasted%20image%2020261117232956.png)
     - Open the newly created role in **Configuration → Permissions** (click the role link) and attach scoped permissions for S3 read (`s3:GetObject` / `AmazonS3ReadOnlyAccess`) and DynamoDB write (`dynamodb:PutItem` / `AmazonDynamoDBFullAccess`).
         
-      ![[Pasted image 20261117233417.png]]![[Pasted image 20261117233520.png]]
-      ![[Pasted image 20261117233554.png]]
+      ![Pasted image 20261117233417.png](Assets/Pasted%20image%2020261117233417.png)![Pasted image 20261117233520.png](Assets/Pasted%20image%2020261117233520.png)
+      ![Pasted image 20261117233554.png](Assets/Pasted%20image%2020261117233554.png)
 	    User permisssions
-	![[Pasted image 20261117233847.png]]
+	![Pasted image 20261117233847.png](Assets/Pasted%20image%2020261117233847.png)
     - Paste the baseline Python script into the **Code** editor and click **Deploy**.
         ```python
         import json
@@ -276,22 +276,22 @@ def lambda_handler(event, context):
     - Click **+ Add trigger** → choose **S3** → select your bucket → Event types: **All object create events (`s3:ObjectCreated:*`)** → acknowledge the recursive invocation checkbox → click **Add**.
           
     - **Take Screenshot 3:** Capture the Lambda _Function overview_ showing **S3 added as a trigger**.
-       ![[Pasted image 20261117233649.png]] 
+       ![Pasted image 20261117233649.png](Assets/Pasted%20image%2020261117233649.png) 
 #### Step 4: Upload CSVs & Validate Outputs (Parts C.1, C.3 & D)
 
 1. Prepare 2 small, valid `.csv` files with a header row and clean filenames **without spaces** (e.g., `sales_data.csv` and `customers.csv`).
     
 2. Upload both `.csv` files to your S3 bucket.
     - **Take Screenshot 4:** Capture the S3 bucket **Objects** tab showing the uploaded `.csv` files.
-    ![[Pasted image 20261117234110.png]]           ![[Pasted image 20261117234145.png]]
+    ![Pasted image 20261117234110.png](Assets/Pasted%20image%2020261117234110.png)           ![Pasted image 20261117234145.png](Assets/Pasted%20image%2020261117234145.png)
 3. Open **CloudWatch → Log groups → `/aws/lambda/ProcessCSVMetadata`** → open the latest log stream.
-    ![[Pasted image 20261117234259.png]]
+    ![Pasted image 20261117234259.png](Assets/Pasted%20image%2020261117234259.png)
       
     - **Take Screenshot 5:** Capture the `Processed File Metrics: {...}` log line showing `file_name`, `rows`, `columns`, and `processed_at`.
         
-        ![[Pasted image 20261117234351.png]]![[Pasted image 20261117234423.png]]  
+        ![Pasted image 20261117234351.png](Assets/Pasted%20image%2020261117234351.png)![Pasted image 20261117234423.png](Assets/Pasted%20image%2020261117234423.png)  
 1. Open **DynamoDB → Tables → `FileProcessingMetadata` → Explore table items**.
-    ![[Pasted image 20261117234542.png]]
+    ![Pasted image 20261117234542.png](Assets/Pasted%20image%2020261117234542.png)
       
     - **Take Screenshot 6:** Capture the populated items in the table.
         
