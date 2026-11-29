@@ -1,0 +1,1 @@
+This is a non-CSV file to test unsupported file type handling.

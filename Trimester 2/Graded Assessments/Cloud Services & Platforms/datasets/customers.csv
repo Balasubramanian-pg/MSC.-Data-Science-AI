@@ -1,0 +1,6 @@
+customer_id,name,email,region
+C001,Alice Smith,alice@example.com,North
+C002,Bob Jones,bob@example.com,West
+C003,Charlie Brown,charlie@example.com,South
+C004,Diana Prince,diana@example.com,East
+C005,Evan Wright,evan@example.com,Central

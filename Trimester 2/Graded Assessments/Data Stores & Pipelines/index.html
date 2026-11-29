@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Lakehouse Verification Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.2);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    header {
+      background: linear-gradient(180deg, #131b2e 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 750px;
+      margin: 0 auto 1.5rem;
+    }
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+    .btn-secondary {
+      background: #1f2937;
+      color: var(--text);
+      border: 1px solid #374151;
+    }
+    .btn-secondary:hover { background: #374151; }
+
+    .container {
+      max-width: 1280px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #1e293b;
+      font-size: 0.9rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--text-muted); }
+    .info-val { font-weight: 600; color: #fff; }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 2.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Screenshots gallery */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .screenshot-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+    .screenshot-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .screenshot-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .screenshot-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    .screenshot-tag {
+      font-size: 0.75rem;
+      background: #1e293b;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .screenshot-img-wrap {
+      background: #0d1117;
+      padding: 0.75rem;
+      cursor: zoom-in;
+    }
+    .screenshot-img-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid #21262d;
+    }
+    .screenshot-desc {
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--card-border);
+    }
+
+    /* Table styling */
+    .table-container {
+      overflow-x: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      margin-bottom: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th {
+      background: #172033;
+      padding: 0.85rem 1.2rem;
+      font-weight: 700;
+      color: #93c5fd;
+      border-bottom: 1px solid var(--card-border);
+    }
+    td {
+      padding: 0.75rem 1.2rem;
+      border-bottom: 1px solid #1e293b;
+      color: #e2e8f0;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* Modal for enlarged screenshot */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    .modal-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      border: 1px solid #374151;
+    }
+    .modal-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Verification & Inspection Portal</div>
+  <h1>E-Commerce Medallion Lakehouse</h1>
+  <p class="subtitle">
+    Apache Spark 3.5.3 & Apache Hudi 0.15.0 (Copy-On-Write) implementation verified natively on Windows 11.
+  </p>
+  <div class="quick-links">
+    <a href="#screenshots" class="btn btn-primary">📸 View All Screenshots</a>
+    <a href="#hudi" class="btn btn-secondary">⚡ Hudi Silver Tables</a>
+    <a href="#gold" class="btn btn-secondary">📊 Gold Analytics</a>
+    <a href="REPORT.md" target="_blank" class="btn btn-secondary">📄 View REPORT.md</a>
+    <a href="Assignment_1_Lakehouse_Report.docx" download class="btn btn-secondary">📥 Download .DOCX Report</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Status Cards -->
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">
+        <span class="status-dot"></span>
+        Hudi Engine Status
+      </div>
+      <div class="info-row">
+        <span class="info-label">Apache Hudi</span>
+        <span class="info-val">v0.15.0 (Bundle Jar)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Apache Spark</span>
+        <span class="info-val">v3.5.3 (PySpark)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Java Runtime</span>
+        <span class="info-val">OpenJDK 11.0.25 (x64)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Hadoop Winutils</span>
+        <span class="info-val">Installed (C:\Users\ASUS\tools\hadoop)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Table Storage Type</span>
+        <span class="info-val">COPY_ON_WRITE (COW)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="status-dot"></span>
+        Live Pipeline Run Result
+      </div>
+      <div class="info-row">
+        <span class="info-label">data_ingestion.py</span>
+        <span class="info-val" style="color:var(--green)">✓ Completed (Exit Code 0)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">lakehouse_implementation.py</span>
+        <span class="info-val" style="color:var(--green)">✓ 2 Commits Written</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">time_travel.py</span>
+        <span class="info-val" style="color:var(--green)">✓ Time Travel Verified</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">consumption_analytics.py</span>
+        <span class="info-val" style="color:var(--green)">✓ 6 Gold Reports Generated</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">VS Code Workspace</span>
+        <span class="info-val" style="color:var(--accent)">Opened on Device</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span class="status-dot"></span>
+        Dataset & Record Metrics
+      </div>
+      <div class="info-row">
+        <span class="info-label">Initial Orders</span>
+        <span class="info-val">1,000 records</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Orders Updates</span>
+        <span class="info-val">220 incremental records</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Initial Inventory</span>
+        <span class="info-val">150 SKU records</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Stock Movements</span>
+        <span class="info-val">320 physical movements</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Quarantine Volume</span>
+        <span class="info-val" style="color:var(--yellow)">Zero Silent Drops (Logged)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screenshots Gallery -->
+  <h2 class="section-title" id="screenshots">
+    📸 Milestone Screenshots (Ready & Embedded)
+  </h2>
+  <p style="color:var(--text-muted); margin-bottom: 1.5rem;">
+    Click on any screenshot to open in high-resolution full view. These 5 screenshots are fully embedded in <code>Assignment_1_Lakehouse_Report.docx</code> and <code>REPORT.md</code>.
+  </p>
+
+  <div class="screenshots-grid">
+    <!-- Screenshot 1 -->
+    <div class="screenshot-card">
+      <div class="screenshot-header">
+        <div class="screenshot-title">Figure 1: Bronze Ingestion & Profiling</div>
+        <div class="screenshot-tag">Milestone 1</div>
+      </div>
+      <div class="screenshot-img-wrap" onclick="openModal('screenshots/01_data_ingestion_and_profiling.png', 'Figure 1: Bronze Ingestion & Data Profiling')">
+        <img src="screenshots/01_data_ingestion_and_profiling.png" alt="Bronze Ingestion Screenshot">
+      </div>
+      <div class="screenshot-desc">
+        Demonstrates permissive string schema capture, ingestion lineage metadata (_ingestion_timestamp, _source_file, _batch_id), profiling matrix, and Parquet persistence.
+      </div>
+    </div>
+
+    <!-- Screenshot 2 -->
+    <div class="screenshot-card">
+      <div class="screenshot-header">
+        <div class="screenshot-title">Figure 2: Data Quality & Quarantine</div>
+        <div class="screenshot-tag">Milestone 2</div>
+      </div>
+      <div class="screenshot-img-wrap" onclick="openModal('screenshots/02_data_quality_and_quarantine.png', 'Figure 2: Data Quality & Quarantine Engine')">
+        <img src="screenshots/02_data_quality_and_quarantine.png" alt="Data Quality Screenshot">
+      </div>
+      <div class="screenshot-desc">
+        Illustrates row-level rule validation: null checks, negative quantity/price tagging, invalid enumeration isolation, and composite failure reasons in quarantine.
+      </div>
+    </div>
+
+    <!-- Screenshot 3 -->
+    <div class="screenshot-card">
+      <div class="screenshot-header">
+        <div class="screenshot-title">Figure 3: Apache Hudi Silver UPSERT</div>
+        <div class="screenshot-tag">Milestone 3</div>
+      </div>
+      <div class="screenshot-img-wrap" onclick="openModal('screenshots/03_hudi_lakehouse_upsert.png', 'Figure 3: Apache Hudi Lakehouse Ingestion & UPSERT')">
+        <img src="screenshots/03_hudi_lakehouse_upsert.png" alt="Hudi Upsert Screenshot">
+      </div>
+      <div class="screenshot-desc">
+        Shows Commit 1 initial load, Commit 2 incremental upsert with DefaultHoodieRecordPayload, deduplication, and dynamic stock balance reconciliation.
+      </div>
+    </div>
+
+    <!-- Screenshot 4 -->
+    <div class="screenshot-card">
+      <div class="screenshot-header">
+        <div class="screenshot-title">Figure 4: Time Travel & Historical Diff</div>
+        <div class="screenshot-tag">Milestone 4</div>
+      </div>
+      <div class="screenshot-img-wrap" onclick="openModal('screenshots/04_hudi_time_travel_analysis.png', 'Figure 4: Apache Hudi Time Travel & Snapshot Diff')">
+        <img src="screenshots/04_hudi_time_travel_analysis.png" alt="Time Travel Screenshot">
+      </div>
+      <div class="screenshot-desc">
+        Demonstrates historical point-in-time snapshot queries using <code>as.of.instant</code> across commit timestamps, diff audits, and late-arriving event handling.
+      </div>
+    </div>
+
+    <!-- Screenshot 5 -->
+    <div class="screenshot-card" style="grid-column: 1 / -1;">
+      <div class="screenshot-header">
+        <div class="screenshot-title">Figure 5: Gold Consumption Layer Analytics</div>
+        <div class="screenshot-tag">Milestone 5</div>
+      </div>
+      <div class="screenshot-img-wrap" onclick="openModal('screenshots/05_gold_consumption_analytics.png', 'Figure 5: Gold Consumption Layer Analytics')">
+        <img src="screenshots/05_gold_consumption_analytics.png" alt="Consumption Analytics Screenshot">
+      </div>
+      <div class="screenshot-desc">
+        Shows execution and console display of all 6 required business queries (orders by status, net paid revenue, top SKUs, critical low stock, paid unshipped orders, warehouse movement breakdown).
+      </div>
+    </div>
+  </div>
+
+  <!-- Hudi Silver Tables Inspection -->
+  <h2 class="section-title" id="hudi">
+    ⚡ Live Silver Hudi Tables Inspection
+  </h2>
+  <p style="color:var(--text-muted); margin-bottom: 1rem;">
+    The actual files generated on disk by Apache Hudi in <code>processed/silver/</code>:
+  </p>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Table Name</th>
+          <th>Physical Directory</th>
+          <th>Record Key (PK)</th>
+          <th>Precombine Field</th>
+          <th>Hudi Metadata (.hoodie)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>orders_hudi</strong></td>
+          <td><code>processed/silver/orders/</code></td>
+          <td><code>order_id</code></td>
+          <td><code>ordering_key</code></td>
+          <td><span style="color:var(--green)">✓ 2 Commits + hoodie.properties</span></td>
+        </tr>
+        <tr>
+          <td><strong>inventory_hudi</strong></td>
+          <td><code>processed/silver/inventory/</code></td>
+          <td><code>product_id</code></td>
+          <td><code>ordering_key</code></td>
+          <td><span style="color:var(--green)">✓ 2 Commits + hoodie.properties</span></td>
+        </tr>
+        <tr>
+          <td><strong>inventory_movements_hudi</strong></td>
+          <td><code>processed/silver/inventory_movements/</code></td>
+          <td><code>movement_id</code></td>
+          <td><code>ordering_key</code></td>
+          <td><span style="color:var(--green)">✓ 1 Commit + hoodie.properties</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Gold Analytical Results -->
+  <h2 class="section-title" id="gold">
+    📊 Gold Layer Analytical Results (Query Outputs)
+  </h2>
+  
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <div>
+      <h3 style="font-size:1.1rem; margin-bottom: 0.75rem; color:#93c5fd;">1. Orders Grouped by Status</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Order Status</th>
+              <th>Total Orders</th>
+              <th>Units Ordered</th>
+              <th>Gross Value ($)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DELIVERED</td><td>283</td><td>878</td><td>$555,280.54</td></tr>
+            <tr><td>CONFIRMED</td><td>229</td><td>704</td><td>$425,447.62</td></tr>
+            <tr><td>SHIPPED</td><td>224</td><td>684</td><td>$410,818.13</td></tr>
+            <tr><td>PLACED</td><td>199</td><td>588</td><td>$362,229.89</td></tr>
+            <tr style="color:var(--red);"><td>CANCELLED</td><td>120</td><td>396</td><td>$251,116.02</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:1.1rem; margin-bottom: 0.75rem; color:#93c5fd;">2. Revenue from Paid Orders (Excl. Cancelled)</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Paid Orders Count</td><td><strong>573 orders</strong></td></tr>
+            <tr><td>Paid Units Sold</td><td><strong>1,743 units</strong></td></tr>
+            <tr><td>Total Paid Revenue</td><td><strong style="color:var(--green); font-size:1.1rem;">$1,041,627.14</strong></td></tr>
+            <tr><td>Average Order Value (AOV)</td><td><strong>$1,817.85</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Modal -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="Enlarged screenshot">
+  </div>
+</div>
+
+<script>
+  function openModal(src, title) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('imageModal').classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('imageModal').classList.remove('active');
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+
+</body>
+</html>

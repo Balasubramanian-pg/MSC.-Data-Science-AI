@@ -1,0 +1,11 @@
+transaction_id,product,quantity,price,sale_date
+TX1001,Laptop,1,1200.50,2026-11-01
+TX1002,Wireless Mouse,2,25.00,2026-11-02
+TX1003,USB-C Hub,1,45.99,2026-11-03
+TX1004,Mechanical Keyboard,1,89.00,2026-11-04
+TX1005,Monitor 27in,2,249.99,2026-11-05
+TX1006,Webcam HD,1,55.00,2026-11-06
+TX1007,Headphones,1,120.00,2026-11-07
+TX1008,Desk Mat,3,15.50,2026-11-08
+TX1009,Laptop Stand,1,39.99,2026-11-09
+TX1010,External SSD 1TB,2,110.00,2026-11-10

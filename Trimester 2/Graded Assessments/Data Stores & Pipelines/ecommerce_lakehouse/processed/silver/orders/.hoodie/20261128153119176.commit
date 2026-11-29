@@ -1,0 +1,38 @@
+{
+  "partitionToWriteStats" : {
+    "" : [ {
+      "fileId" : "f0c68951-c356-4f0b-9ad3-3d4e3cb0c6cd-0",
+      "path" : "f0c68951-c356-4f0b-9ad3-3d4e3cb0c6cd-0_0-80-60_20261128153119176.parquet",
+      "cdcStats" : null,
+      "prevCommit" : "20261128153049934",
+      "numWrites" : 1055,
+      "numDeletes" : 0,
+      "numUpdateWrites" : 120,
+      "numInserts" : 60,
+      "totalWriteBytes" : 467661,
+      "totalWriteErrors" : 0,
+      "tempPath" : null,
+      "partitionPath" : "",
+      "totalLogRecords" : 0,
+      "totalLogFilesCompacted" : 0,
+      "totalLogSizeCompacted" : 0,
+      "totalUpdatedRecordsCompacted" : 0,
+      "totalLogBlocks" : 0,
+      "totalCorruptLogBlock" : 0,
+      "totalRollbackBlocks" : 0,
+      "fileSizeInBytes" : 467661,
+      "minEventTime" : null,
+      "maxEventTime" : null,
+      "runtimeStats" : {
+        "totalScanTime" : 0,
+        "totalUpsertTime" : 3410,
+        "totalCreateTime" : 0
+      }
+    } ]
+  },
+  "compacted" : false,
+  "extraMetadata" : {
+    "schema" : "{\"type\":\"record\",\"name\":\"orders_hudi_record\",\"namespace\":\"hoodie.orders_hudi\",\"fields\":[{\"name\":\"order_id\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"customer_id\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"product_id\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"quantity\",\"type\":[\"null\",\"int\"],\"default\":null},{\"name\":\"unit_price\",\"type\":[\"null\",\"double\"],\"default\":null},{\"name\":\"order_status\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"payment_status\",\"type\":[\"null\",\"string\"],\"default\":null},{\"name\":\"order_date\",\"type\":[\"null\",{\"type\":\"long\",\"logicalType\":\"timestamp-micros\"}],\"default\":null},{\"name\":\"updated_at\",\"type\":[\"null\",{\"type\":\"long\",\"logicalType\":\"timestamp-micros\"}],\"default\":null},{\"name\":\"event_sequence\",\"type\":[\"null\",\"int\"],\"default\":null},{\"name\":\"ordering_key\",\"type\":[\"null\",\"long\"],\"default\":null}]}"
+  },
+  "operationType" : "UPSERT"
+}

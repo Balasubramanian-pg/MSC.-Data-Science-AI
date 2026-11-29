@@ -1,0 +1,77 @@
+<mxfile host="app.diagrams.net" modified="2026-11-28T16:07:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="serverless-pipeline" name="AWS Serverless Data Pipeline">
+    <mxGraphModel dx="1320" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Region Boundary -->
+        <mxCell id="boundary" value="AWS Region: ap-southeast-2 (Sydney) — Managed by Least-Privilege IAM User: &quot;Assignment&quot;" style="swimlane;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;strokeColor=#94A3B8;fillColor=#F8FAFC;fontStyle=1;fontSize=12;fontColor=#334155;startSize=34;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1200" height="540" as="geometry" />
+        </mxCell>
+        
+        <!-- User / Producer -->
+        <mxCell id="user" value="&lt;b&gt;User / Data Producer&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Uploads CSV Datasets&lt;br&gt;sales_data.csv (10 rows)&lt;br&gt;customers.csv (5 rows)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontSize=12;fontColor=#1E293B;" vertex="1" parent="boundary">
+          <mxGeometry x="30" y="150" width="170" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- Amazon S3 Bucket -->
+        <mxCell id="s3" value="&lt;b&gt;Amazon S3 Bucket&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot; size=&quot;1&quot;&gt;msc-dsai-pipeline-balasubramanianpg-2026&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#059669&quot; size=&quot;1&quot;&gt;Block Public Access: ON | SSE-S3&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#D97706&quot; size=&quot;1&quot;&gt;Trigger: s3:ObjectCreated:*&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF2F8;strokeColor=#DB2777;strokeWidth=2;fontSize=12;fontColor=#831843;" vertex="1" parent="boundary">
+          <mxGeometry x="310" y="145" width="230" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- AWS Lambda Function -->
+        <mxCell id="lambda" value="&lt;b&gt;AWS Lambda&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#D97706&quot;&gt;ProcessCSVMetadata&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Python 3.12 | 128 MB | 3s&lt;br&gt;In-Memory CSV Parsing&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontColor=#78350F;" vertex="1" parent="boundary">
+          <mxGeometry x="660" y="145" width="200" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Amazon CloudWatch Logs -->
+        <mxCell id="cloudwatch" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Log Group:&lt;br&gt;/aws/lambda/ProcessCSVMetadata&lt;br&gt;&lt;font color=&quot;#059669&quot;&gt;Processed File Metrics JSON&lt;/font&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=2;fontSize=12;fontColor=#991B1B;" vertex="1" parent="boundary">
+          <mxGeometry x="960" y="75" width="210" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- Amazon DynamoDB -->
+        <mxCell id="dynamodb" value="&lt;b&gt;Amazon DynamoDB&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4338CA&quot;&gt;FileProcessingMetadata&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Partition Key: file_name (String)&lt;br&gt;On-Demand (PAY_PER_REQUEST)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontSize=12;fontColor=#312E81;" vertex="1" parent="boundary">
+          <mxGeometry x="960" y="235" width="210" height="110" as="geometry" />
+        </mxCell>
+        
+        <!-- IAM Execution Role -->
+        <mxCell id="iamrole" value="&lt;b&gt;IAM Execution Role&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;AWSLambdaBasicExecutionRole (Logs)&lt;br&gt;AmazonS3ReadOnlyAccess (s3:GetObject)&lt;br&gt;AmazonDynamoDBFullAccess (PutItem)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;dashed=1;fontSize=11;fontColor=#1E293B;" vertex="1" parent="boundary">
+          <mxGeometry x="640" y="385" width="240" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Edges -->
+        <mxCell id="edge1" value="1. PutObject (CSV)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E40AF;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="user" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge2" value="2. s3:ObjectCreated:*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.4;entryDx=0;entryDy=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;strokeColor=#D97706;strokeWidth=2;fontColor=#B45309;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="s3" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge3" value="3. stdout JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=2;fontColor=#991B1B;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="lambda" target="cloudwatch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge4" value="4. PutItem" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#4F46E5;strokeWidth=2;fontColor=#3730A3;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="lambda" target="dynamodb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge5" value="Assumes Role (STS)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.5;dashed=1;fontColor=#475569;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="iamrole" target="lambda">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="edge6" value="s3:GetObject" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#64748B;strokeWidth=1.5;dashed=1;fontColor=#64748B;fontSize=10;exitX=0;exitY=0.75;exitDx=0;exitDy=0;labelBackgroundColor=#FFFFFF;" edge="1" parent="boundary" source="lambda" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="235" />
+              <mxPoint x="600" y="320" />
+              <mxPoint x="425" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
