@@ -1,8 +1,10 @@
-﻿Here is a clear, step-by-step action checklist for your AWS Serverless Data Processing Pipeline assignment, followed by a complete technical validation of the baseline Lambda script.
-### Part 1: Step-by-Step Action Checklist
+﻿# AWS Serverless File Processing Pipeline — Assignment Overview
+
+Here is a clear, step-by-step action checklist for your AWS Serverless Data Processing Pipeline assignment, followed by a complete technical validation of the baseline Lambda script.
+## Part 1: Step-by-Step Action Checklist
 
 Keep all resources inside the **exact same AWS Region** (such as `us-east-1` or `ap-south-1`) so S3 event notifications, Lambda triggers, DynamoDB tables, and CloudWatch logs connect seamlessly.
-#### Step 1: IAM User Setup (Part A)
+### Step 1: IAM User Setup (Part A)
 
 1. Sign in to the AWS Console using your **Root User**, open **IAM → Users → Create user**, and set the username to **`Assignment`**.
 ![Pasted image 20261117223159.png](Assets/Pasted%20image%2020261117223159.png)
@@ -111,7 +113,7 @@ Created the Policy
       
     
 
-#### Step 2: Architecture Diagram & Explanation (Part B)
+### Step 2: Architecture Diagram & Explanation (Part B)
 
 1. Build a clean left-to-right diagram in [draw.io](https://www.drawio.com/) or Microsoft Word illustrating: `IAM User (Assignment)` → `Amazon S3 Bucket` → `AWS Lambda (Trigger)` → `Amazon CloudWatch Logs` + `Amazon DynamoDB (FileProcessingMetadata)` alongside the `IAM Execution Role`.
     
@@ -133,7 +135,7 @@ Created the Policy
           
         
 
-#### Step 3: Provision DynamoDB, S3, and Lambda (Part C)
+### Step 3: Provision DynamoDB, S3, and Lambda (Part C)
 
 1. **DynamoDB (`Part C.3`):**
     - Open **DynamoDB → Tables → Create table**.
@@ -179,105 +181,105 @@ favicon: ""
     - Paste the baseline Python script into the **Code** editor and click **Deploy**.
         ```python
         import json
-import boto3
-import datetime
-import csv
-import io
-import os
+        import boto3
+        import datetime
+        import csv
+        import io
+        import os
 
-# ---------------------------------------------------------------------------
-# 1. INITIALIZE AWS CLIENTS OUTSIDE THE HANDLER
-#    Initializing outside lambda_handler reuses connections across warm
-#    invocations, reducing latency and API overhead.
-# ---------------------------------------------------------------------------
-s3_client = boto3.client('s3')                          # Low-level client to read files from S3
-dynamodb = boto3.resource('dynamodb')                   # High-level resource to interact with DynamoDB
-table = dynamodb.Table('FileProcessingMetadata')        # Target DynamoDB table (must already exist)
+        # ---------------------------------------------------------------------------
+        # 1. INITIALIZE AWS CLIENTS OUTSIDE THE HANDLER
+        #    Initializing outside lambda_handler reuses connections across warm
+        #    invocations, reducing latency and API overhead.
+        # ---------------------------------------------------------------------------
+        s3_client = boto3.client('s3')                          # Low-level client to read files from S3
+        dynamodb = boto3.resource('dynamodb')                   # High-level resource to interact with DynamoDB
+        table = dynamodb.Table('FileProcessingMetadata')        # Target DynamoDB table (must already exist)
 
 
-def lambda_handler(event, context):
-    """
-    Triggered automatically whenever a new file is uploaded to the S3 bucket.
-    Reads the CSV file, counts rows and columns, logs metrics to CloudWatch,
-    and saves the metadata record into DynamoDB.
-    """
-    # -----------------------------------------------------------------------
-    # 2. EXTRACT FILE DETAILS FROM THE S3 EVENT PAYLOAD
-    #    S3 sends a JSON 'event' containing metadata about the uploaded file.
-    # -----------------------------------------------------------------------
-    record = event['Records'][0]
-    bucket_name = record['s3']['bucket']['name']        # Name of the S3 bucket
-    file_key = record['s3']['object']['key']            # Uploaded file name (e.g., 'sales_data.csv')
-    file_size = record['s3']['object']['size']          # File size in bytes
+        def lambda_handler(event, context):
+            """
+            Triggered automatically whenever a new file is uploaded to the S3 bucket.
+            Reads the CSV file, counts rows and columns, logs metrics to CloudWatch,
+            and saves the metadata record into DynamoDB.
+            """
+            # -----------------------------------------------------------------------
+            # 2. EXTRACT FILE DETAILS FROM THE S3 EVENT PAYLOAD
+            #    S3 sends a JSON 'event' containing metadata about the uploaded file.
+            # -----------------------------------------------------------------------
+            record = event['Records'][0]
+            bucket_name = record['s3']['bucket']['name']        # Name of the S3 bucket
+            file_key = record['s3']['object']['key']            # Uploaded file name (e.g., 'sales_data.csv')
+            file_size = record['s3']['object']['size']          # File size in bytes
 
-    # Extract file extension (e.g., '.csv') and generate a UTC ISO timestamp
-    file_extension = os.path.splitext(file_key)[1].lower()
-    timestamp = datetime.datetime.utcnow().isoformat()
+            # Extract file extension (e.g., '.csv') and generate a UTC ISO timestamp
+            file_extension = os.path.splitext(file_key)[1].lower()
+            timestamp = datetime.datetime.utcnow().isoformat()
 
-    rows = None
-    columns = None
+            rows = None
+            columns = None
 
-    # -----------------------------------------------------------------------
-    # 3. VALIDATE FILE TYPE (REJECT NON-CSV FILES)
-    # -----------------------------------------------------------------------
-    if file_extension != '.csv':
-        print(f"Unsupported file type: {file_extension}")
-        return {"statusCode": 400, "body": "Only CSV files are supported"}
+            # -----------------------------------------------------------------------
+            # 3. VALIDATE FILE TYPE (REJECT NON-CSV FILES)
+            # -----------------------------------------------------------------------
+            if file_extension != '.csv':
+                print(f"Unsupported file type: {file_extension}")
+                return {"statusCode": 400, "body": "Only CSV files are supported"}
 
-    # -----------------------------------------------------------------------
-    # 4. DOWNLOAD & PARSE THE CSV FILE IN MEMORY
-    # -----------------------------------------------------------------------
-    response = s3_client.get_object(Bucket=bucket_name, Key=file_key)
-    content = response['Body'].read().decode('utf-8')   # Read raw bytes and decode as UTF-8 text
-    csv_reader = csv.reader(io.StringIO(content))       # Wrap string in StringIO so csv.reader can parse it
+            # -----------------------------------------------------------------------
+            # 4. DOWNLOAD & PARSE THE CSV FILE IN MEMORY
+            # -----------------------------------------------------------------------
+            response = s3_client.get_object(Bucket=bucket_name, Key=file_key)
+            content = response['Body'].read().decode('utf-8')   # Read raw bytes and decode as UTF-8 text
+            csv_reader = csv.reader(io.StringIO(content))       # Wrap string in StringIO so csv.reader can parse it
 
-    data = list(csv_reader)                             # Convert all rows into a Python list of lists
-    rows = len(data) - 1 if len(data) > 1 else 0        # Subtract 1 for the header row to get data row count
-    columns = len(data[0]) if data else 0               # Count columns from the header row (row 0)
+            data = list(csv_reader)                             # Convert all rows into a Python list of lists
+            rows = len(data) - 1 if len(data) > 1 else 0        # Subtract 1 for the header row to get data row count
+            columns = len(data[0]) if data else 0               # Count columns from the header row (row 0)
 
-    # -----------------------------------------------------------------------
-    # 5. LOG METRICS TO AMAZON CLOUDWATCH
-    #    Everything printed via print() in Lambda is automatically sent to
-    #    CloudWatch Logs under /aws/lambda/ProcessCSVMetadata.
-    # -----------------------------------------------------------------------
-    log_message = {
-        "file_name": file_key,
-        "file_type": file_extension,
-        "file_size_bytes": file_size,
-        "rows": rows,
-        "columns": columns,
-        "processed_at": timestamp
-    }
+            # -----------------------------------------------------------------------
+            # 5. LOG METRICS TO AMAZON CLOUDWATCH
+            #    Everything printed via print() in Lambda is automatically sent to
+            #    CloudWatch Logs under /aws/lambda/ProcessCSVMetadata.
+            # -----------------------------------------------------------------------
+            log_message = {
+                "file_name": file_key,
+                "file_type": file_extension,
+                "file_size_bytes": file_size,
+                "rows": rows,
+                "columns": columns,
+                "processed_at": timestamp
+            }
 
-    print("Processed File Metrics:", json.dumps(log_message))
+            print("Processed File Metrics:", json.dumps(log_message))
 
-    # -----------------------------------------------------------------------
-    # 6. PERSIST METADATA INTO AMAZON DYNAMODB
-    #    Writes one item to 'FileProcessingMetadata' using 'file_name' as PK.
-    # -----------------------------------------------------------------------
-    table.put_item(
-        Item={
-            "file_name": file_key,
-            "processed_at": timestamp,
-            "file_type": file_extension,
-            "file_size_bytes": file_size,
-            "rows": rows,
-            "columns": columns
-        }
-    )
+            # -----------------------------------------------------------------------
+            # 6. PERSIST METADATA INTO AMAZON DYNAMODB
+            #    Writes one item to 'FileProcessingMetadata' using 'file_name' as PK.
+            # -----------------------------------------------------------------------
+            table.put_item(
+                Item={
+                    "file_name": file_key,
+                    "processed_at": timestamp,
+                    "file_type": file_extension,
+                    "file_size_bytes": file_size,
+                    "rows": rows,
+                    "columns": columns
+                }
+            )
 
-    # Return HTTP 200 status confirming successful processing
-    return {
-        "statusCode": 200,
-        "body": json.dumps(log_message)
-    }
+            # Return HTTP 200 status confirming successful processing
+            return {
+                "statusCode": 200,
+                "body": json.dumps(log_message)
+            }
         ```
         
     - Click **+ Add trigger** → choose **S3** → select your bucket → Event types: **All object create events (`s3:ObjectCreated:*`)** → acknowledge the recursive invocation checkbox → click **Add**.
           
     - **Take Screenshot 3:** Capture the Lambda _Function overview_ showing **S3 added as a trigger**.
        ![Pasted image 20261117233649.png](Assets/Pasted%20image%2020261117233649.png) 
-#### Step 4: Upload CSVs & Validate Outputs (Parts C.1, C.3 & D)
+### Step 4: Upload CSVs & Validate Outputs (Parts C.1, C.3 & D)
 
 1. Prepare 2 small, valid `.csv` files with a header row and clean filenames **without spaces** (e.g., `sales_data.csv` and `customers.csv`).
     
@@ -298,20 +300,20 @@ def lambda_handler(event, context):
           
         
 
-#### Step 5: Assemble & Export Final PDF
+### Step 5: Assemble & Export Final PDF
 
 - Compile Parts A–D and all 6 screenshots into a single, clearly labeled PDF (**maximum 5 pages**) and upload it to the LMS before **5th December 2026**.
     
       
     
 
-### Part 2: Technical Validation of the Baseline Lambda Script
+## Part 2: Technical Validation of the Baseline Lambda Script
 
 **Verdict: The provided baseline script is syntactically valid and will execute cleanly in AWS Lambda (`Python 3.11` / `3.12`) without requiring code changes, provided specific operational conditions are met.**
 
   
 
-#### What Works Out-of-the-Box
+### What Works Out-of-the-Box
 
 - **Client & Resource Initialization:** `boto3` is pre-installed in all Python Lambda runtimes. Initializing `s3_client` and `dynamodb.Table('FileProcessingMetadata')` outside `lambda_handler` follows AWS best practices by reusing connections across warm invocations.
     
@@ -333,7 +335,7 @@ def lambda_handler(event, context):
       
     
 
-#### Known Edge Cases & Operational Caveats to Watch Out For
+### Known Edge Cases & Operational Caveats to Watch Out For
 
 Because the instructions state _"Use the provided baseline script (do not rewrite from scratch)"_, keep the script intact and avoid these pitfalls during testing:
 
