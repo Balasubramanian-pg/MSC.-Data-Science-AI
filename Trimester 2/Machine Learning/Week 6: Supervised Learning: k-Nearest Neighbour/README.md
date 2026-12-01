@@ -42,7 +42,7 @@ flowchart TD
 - As the volume of training instances expands ($N \to \infty$), the spatial neighborhoods around query points shrink toward zero ($d \to 0$), allowing KNN to approximate arbitrary continuous functions or non-linear decision boundaries.
 
 > [!Important]
-> **Lazy learning shifts compute from training to inference**: KNN requires zero training time ($O(1)$) by storing raw data directly, but incurs high inference latency ($O(N \cdot D)$) because every query requires calculating distances across all stored observations.
+> **Lazy learning shifts compute from training to inference**: KNN requires zero training time ($$O(1)$$) by storing raw data directly, but incurs high inference latency ($$O(N \cdot D)$$) because every query requires calculating distances across all stored observations.
 
 ## The KNN Decision Engine: Classification and Regression
 
