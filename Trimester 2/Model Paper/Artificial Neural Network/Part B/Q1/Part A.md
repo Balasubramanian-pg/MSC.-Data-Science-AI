@@ -1,8 +1,6 @@
 
 ## Set B — Question 1
 
-
-
 ### Part (a): Importance of Activation Functions
 
 If a multi-layer neural network used only linear activation functions, the entire deep network would mathematically collapse into a **single-layer linear model** (equivalent to basic linear or logistic regression). Adding more layers would add computation without adding any learning power.
