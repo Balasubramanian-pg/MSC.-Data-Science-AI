@@ -1,10 +1,4 @@
-Here is the detailed breakdown for **Question 2** from both **Set A** and **Set B**.
-
----
-
 ## Set A — Question 2
-
-
 
 ### Part (a): The Backpropagation Algorithm
 
