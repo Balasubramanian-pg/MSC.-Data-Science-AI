@@ -2,21 +2,35 @@
 
 ### Part (a): Diagnosing Training Issues
 
-* **i. The training loss oscillates significantly and does not converge**
-* **Most Likely Cause:** **Learning rate is too high** (overshooting the minimum).
-* **Practical Solution:** **Reduce the learning rate** or use a **learning rate scheduler** (e.g., step decay or cosine annealing) / **gradient clipping**.
-* **Justification:** When the step size $\eta$ is too large, weight updates jump right past the bottom of the loss valley to the opposite slope, causing the loss to bounce back and forth rather than settling into a minimum. Reducing $\eta$ allows smaller, controlled steps toward convergence.
+### i. Training Loss Oscillates and Does Not Converge
 
+- **Most likely cause:** **Learning rate is too high** (overshooting the minimum)
+- **Practical solution:** **Reduce the learning rate**, or use a **learning rate scheduler** (step decay, cosine annealing) / **gradient clipping**
 
-* **ii. Both training and validation losses remain high**
-* **Most Likely Cause:** **Underfitting (High Bias).** The model is too simple to capture the underlying patterns in the data (e.g., too few layers/neurons, excessive regularization, or insufficient training epochs).
-* **Practical Solution:** **Increase model capacity** (add more layers or neurons), **train for more epochs**, or **reduce regularization** (e.g., lower Dropout rate or L2 penalty).
-* **Justification:** Giving the network more representational capacity and less restrictive penalties enables it to learn the complex relationships in the training data, bringing both training and validation losses down.
+> [!NOTE]
+> **Justification:** When step size $\eta$ is too large, updates jump past the bottom of the loss valley onto the opposite slope, so loss bounces back and forth instead of settling. A smaller $\eta$ gives controlled steps toward convergence.
 
+> [!TIP]
+> Gradient clipping is the quick fix when oscillation turns into exploding gradients.
 
-* **iii. Validation accuracy is much lower than training accuracy**
-* **Most Likely Cause:** **Overfitting (High Variance).** The model has memorized the training data—including its noise—and fails to generalize to unseen data.
-* **Practical Solution:** Apply **regularization** (such as **Dropout** or **L2 weight decay**), use **Early Stopping**, or add **Data Augmentation**.
-* **Justification:** Regularization techniques constrain the model's complexity (e.g., Dropout prevents neuron co-adaptation; L2 shrinks large weights), forcing the network to learn generalizable features rather than memorizing specific training examples.
+### ii. Both Training and Validation Losses Stay High
 
+- **Most likely cause:** **Underfitting (High Bias)** — model too simple for the data (too few layers/neurons, excessive regularization, too few epochs)
+- **Practical solution:** **Increase model capacity** (more layers/neurons), **train longer**, or **reduce regularization** (lower Dropout rate or L2 penalty)
 
+> [!NOTE]
+> **Justification:** More representational capacity and looser penalties let the network learn the complex relationships in the training data, pulling *both* training and validation losses down.
+
+> [!WARNING]
+> High training loss is the tell — if the model can't even fit the training set, it's not an overfitting problem.
+
+### iii. Validation Accuracy Much Lower Than Training Accuracy
+
+- **Most likely cause:** **Overfitting (High Variance)** — model memorized training data (including noise) and fails to generalize
+- **Practical solution:** Apply **regularization** (**Dropout** or **L2 weight decay**), use **Early Stopping**, or add **Data Augmentation**
+
+> [!NOTE]
+> **Justification:** Regularization constrains model complexity — Dropout prevents neuron co-adaptation and L2 shrinks large weights — forcing the network to learn generalizable features instead of memorizing specific examples.
+
+> [!CAUTION]
+> A large train–validation gap is the classic overfitting signature; don't "fix" it by adding capacity.
