@@ -1,7 +1,3 @@
-Here is the detailed breakdown for **Question 3** from both **Set A** and **Set B**.
-
----
-
 ## Set A — Question 3
 
 ### Part (a): Diagnosing Training Issues
