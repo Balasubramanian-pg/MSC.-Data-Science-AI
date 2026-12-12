@@ -1,17 +1,39 @@
 ### Part (b): Weight Initialization (Xavier vs. He)
 
-* **i. Purpose of weight initialization:**
-* **Breaking symmetry:** If all weights are initialized to the same value (e.g., all zeros), every neuron in a layer computes the exact same output and receives the exact same gradient, making multiple neurons completely redundant. Random initialization breaks this symmetry so each neuron can learn different features.
-* **Preserving signal variance:** Good initialization keeps the variance of activations (in the forward pass) and gradients (in the backward pass) roughly constant across layers, preventing signals from shrinking to zero or blowing up to infinity.
+### i. Purpose of Weight Initialization
 
+- **Breaking symmetry:** If all weights start identical (e.g., all zeros), every neuron in a layer computes the same output and receives the same gradient — neurons become redundant
+  - Random initialization breaks this symmetry so **each neuron learns different features**
+- **Preserving signal variance:** Good init keeps activation variance (forward pass) and gradient variance (backward pass) roughly constant across layers
+  - Prevents signals from **shrinking to zero** or **blowing up to infinity**
 
-* **ii. When each initialization method is preferred:**
-* **Xavier (Glorot) Initialization:** Preferred for **symmetric, saturating activation functions** like **Sigmoid** and **Tanh**. It scales weights using $\text{Var}(W) = \frac{2}{n_{\text{in}} + n_{\text{out}}}$ (or $\frac{1}{n_{\text{in}}}$), assuming the activation is roughly linear around zero.
-* **He (Kaiming) Initialization:** Preferred for **ReLU** and its variants (**Leaky ReLU**, **PReLU**). Because ReLU zeroes out roughly half of its inputs (all negative values), it cuts the output variance in half. He initialization compensates by doubling the weight variance: $\text{Var}(W) = \frac{2}{n_{\text{in}}}$.
+> [!IMPORTANT]
+> Initialization is about controlling variance flow through the network — too small and signal dies, too large and it explodes.
 
+### ii. When Each Method Is Preferred
 
-* **iii. How improper initialization leads to unstable training:**
-* **Weights initialized too small:** Activations shrink toward zero as they pass through deeper layers, and gradients vanish during backpropagation—causing the network to stall and learn nothing.
-* **Weights initialized too large:** Activations grow exponentially across layers, pushing Sigmoid/Tanh neurons into saturated flat regions (vanishing gradients) or causing **exploding gradients** (`NaN` losses) where weight updates become wildly unstable.
+- **Xavier (Glorot) Initialization:**
+  - Preferred for **symmetric, saturating activations** like **Sigmoid** and **Tanh**
+  - Scales weights using $\text{Var}(W) = \frac{2}{n_{\text{in}} + n_{\text{out}}}$ (or $\frac{1}{n_{\text{in}}}$)
+  - Assumes the activation is **roughly linear around zero**
+- **He (Kaiming) Initialization:**
+  - Preferred for **ReLU** and variants (**Leaky ReLU**, **PReLU**)
+  - ReLU zeroes roughly half its inputs (all negatives), **cutting output variance in half**
+  - He compensates by **doubling the weight variance**: $\text{Var}(W) = \frac{2}{n_{\text{in}}}$
 
+> [!TIP]
+> Rule of thumb: **Xavier → Sigmoid/Tanh**, **He → ReLU family**. The factor-of-2 difference exists precisely because ReLU kills half the signal.
 
+### iii. How Improper Initialization Leads to Unstable Training
+
+- **Weights too small:**
+  - Activations shrink toward zero through deeper layers
+  - Gradients vanish during backprop
+  - Network **stalls and learns nothing**
+- **Weights too large:**
+  - Activations grow exponentially across layers
+  - Sigmoid/Tanh neurons get pushed into **saturated flat regions** (vanishing gradients)
+  - Or gradients **explode** — `NaN` losses and wildly unstable updates
+
+> [!CAUTION]
+> Both failure modes look like "the network won't train," but the fix is opposite: too-small needs more variance, too-large needs less. Match the init to your activation.
