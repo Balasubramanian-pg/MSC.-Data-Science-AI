@@ -12,10 +12,6 @@ iv. Weight update
 
 </details>
 
----
-
-## Set A — Question 2
-
 ### Part (a): The Backpropagation Algorithm
 
 **Backpropagation** (backward propagation of errors) is the core algorithm used to train neural networks. It uses the **chain rule of calculus** to compute the gradient of the loss function with respect to every weight and bias in the network, allowing an optimizer (like Gradient Descent) to adjust them and reduce prediction error.
