@@ -20,7 +20,9 @@ In practical terms, given enough capacity and the right weights, a neural networ
 ### i. The role of hidden layers
 
 Hidden layers act as **feature extractors and representation builders**. <br>
-Instead of trying to map raw inputs directly to the final output, hidden layers transform the input space into intermediate representations. In a single hidden layer, each neuron creates a localized "bump" or step-like region; the output layer then combines these bumps to reconstruct the target curve. In multi-layer networks, early hidden layers capture simple patterns (like edges or basic combinations), while deeper layers compose those into complex, abstract features.
+Instead of trying to map raw inputs directly to the final output, hidden layers transform the input space into intermediate representations. <br> 
+In a single hidden layer, each neuron creates a localized "bump" or step-like region; the output layer then combines these bumps to reconstruct the target curve. <br>
+In multi-layer networks, early hidden layers capture simple patterns (like edges or basic combinations), while deeper layers compose those into complex, abstract features.
 
 ### ii. Why nonlinear activation functions are essential
 
