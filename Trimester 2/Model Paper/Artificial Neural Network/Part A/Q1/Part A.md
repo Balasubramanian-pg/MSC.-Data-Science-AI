@@ -11,11 +11,9 @@ iii. How network depth and width influence expressive power
 
 </details>
 
----
-
 ### Part (a): Neural Networks as Universal Function Approximators
 
-The **Universal Approximation Theorem** states that a feed-forward neural network with at least one hidden layer containing a finite number of neurons—and using a non-linear activation function—can approximate any continuous function on a compact (bounded and closed) subset of $\mathbb{R}^n$ to any desired degree of accuracy.
+The **Universal Approximation Theorem** states that a feed-forward neural network with at least one hidden layer containing a finite number of neurons and using a non-linear activation function can approximate any continuous function on a compact (bounded and closed) subset of $\mathbb{R}^n$ to any desired degree of accuracy.
 
 In practical terms, given enough capacity and the right weights, a neural network can learn almost any input-to-output mapping, no matter how irregular or curved.
 
