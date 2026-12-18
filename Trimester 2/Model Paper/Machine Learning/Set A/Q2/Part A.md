@@ -1,30 +1,44 @@
-## Q.2.2 Consider a binary classification problem where we have 50 positive examples and 50 negative examples. Compute the GINI index for this dataset. Give a short description of your interpretation of this value for this data
+## Q.2.1 Is feature scaling relevant for the kNN classification algorithm? Justify your answer.
 
-> **Callout:** This dataset is **perfectly balanced**: 50 positive and 50 negative.
+> **Callout:** **Yes — feature scaling is very relevant for kNN.** In most cases, it is **necessary**.
 
-### Step 1: Total examples
+### Answer
 
-- Total = 50 + 50 = **100**
-- Positive proportion = 50/100 = **0.5**
-- Negative proportion = 50/100 = **0.5**
+- **kNN = k-Nearest Neighbors.**
+- kNN classifies a point by looking at the **nearest training points**.
+- “Nearest” is usually measured by **distance**, such as **Euclidean distance**.
+- Distance is calculated using **all features**.
+- If features have **very different scales**, the larger-scale feature will **dominate** the distance.
+- Feature scaling puts features on a **similar scale** so each feature contributes fairly.
 
-### Step 2: Gini index formula
+> **Callout:** kNN is a **distance-based algorithm**, so feature scaling directly affects which neighbors are chosen.
 
-- **Gini = 1 − (p₁² + p₂²)**
-- Gini = 1 − (0.5² + 0.5²)
-- Gini = 1 − (0.25 + 0.25)
-- Gini = 1 − 0.50
-- **Gini = 0.50**
+### Simple example
 
-> **Callout:** **Answer: Gini index = 0.50**
+- Suppose we use two features:
+  - **Age**: range 20–60
+  - **Income**: range 20,000–200,000
+- Without scaling, **income** will almost completely decide the distance.
+- **Age** will have very little effect.
+- After scaling, both **age and income** matter properly.
 
-### Interpretation
+> **Callout:** Without scaling, kNN may find the **wrong neighbors** and give **wrong predictions**.
 
-- A Gini value of **0.5** means the dataset is **maximally impure** for a binary classification problem.
-- The classes are **equally mixed**: 50% positive and 50% negative.
-- A node with this value is **not pure** — it does not favor one class over the other.
-- For binary classification, Gini ranges from **0 to 0.5**:
-  - **0** = pure node (all examples same class)
-  - **0.5** = maximum impurity (perfectly balanced classes)
+### Why scaling matters
 
-> **Callout:** This is the **worst-case / most mixed** Gini value for a two-class dataset. It means the data is **perfectly balanced** and gives **no class preference** at this node.
+- kNN has **no training phase** that learns feature importance.
+- It relies directly on **distance calculations**.
+- Features with **large numerical ranges** can overpower small-range features.
+- Scaling methods include:
+  - **Min-Max scaling**
+  - **Standardization (z-score)**
+  - **Normalization**
+
+> **Callout:** Scaling does **not change the data meaning**; it only makes the distance comparison **fair**.
+
+### When scaling may matter less
+
+- If all features are already on the **same scale and unit**, scaling is less critical.
+- But in general, for kNN, **scaling is recommended**.
+
+> **Callout:** Final answer: **Yes, feature scaling is relevant and usually essential for kNN because kNN depends on distance, and unscaled features can dominate the distance calculation.**
