@@ -22,6 +22,7 @@ Streaming pipelines are more challenging because data must be processed with low
 A **Data Lakehouse** is a modern data architecture that combines the flexible, low-cost storage of a Data Lake with the reliability, structured data management and analytical performance of a Data Warehouse.
 
 ### **Lakehouse architecture**
+<img width="593" height="528" alt="image" src="https://github.com/user-attachments/assets/1f2d476c-cccf-46c8-a7ab-3549d41c21b3" />
 
 ### **Features combined from Data Lakes and Data Warehouses**
 
