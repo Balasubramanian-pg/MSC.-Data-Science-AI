@@ -5,6 +5,7 @@ A **Data Lakehouse** is a modern data architecture that combines the low-cost, f
 It allows organizations to perform data engineering, business intelligence, machine learning and advanced analytics on a single platform.
 
 ### **Lakehouse architecture**
+<img width="592" height="540" alt="image" src="https://github.com/user-attachments/assets/95e49b02-e1c8-4e88-9ac9-2743ec1e5482" />
 
 ### **How Lakehouse combines both architectures**
 
