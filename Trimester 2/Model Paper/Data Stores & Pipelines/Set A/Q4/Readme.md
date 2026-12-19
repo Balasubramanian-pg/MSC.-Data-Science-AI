@@ -12,7 +12,7 @@ home
 
 **Spark code:**
 
-```
+```python
 import org.apache.spark.sql.functions._
 import spark.implicits._
 
@@ -79,5 +79,6 @@ The `groupBy()` function groups incoming messages based on two conditions: the 1
 | `.outputMode("complete")`     | Displays the entire aggregated result after each trigger.     |
 
 **Visual representation:**
+<img width="679" height="416" alt="image" src="https://github.com/user-attachments/assets/3f5bedb3-cf6d-4c36-8e86-30c506a8318d" />
 
 **Conclusion:** Since all three messages belong to the same time window, Spark creates two groups based on their page names. Therefore, the count for `home` is **2**, and the count for `product` is **1**.
