@@ -12,6 +12,8 @@
 
 The smart city project can use Medallion Architecture with real-time streaming to collect, process and analyse sensor data continuously.
 
+<img width="592" height="593" alt="image" src="https://github.com/user-attachments/assets/451f2725-650a-48a1-8556-546f62ffcfeb" />
+
 | Layer           | Purpose                                                 | Technology                             |
 | --------------- | ------------------------------------------------------- | -------------------------------------- |
 | Ingestion Layer | Continuously collect real-time data from IoT sensors.   | Apache Kafka, Azure Event Hubs         |
