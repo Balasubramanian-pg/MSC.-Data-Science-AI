@@ -6,7 +6,7 @@ To understand its architecture, think of Spark as a team working on a large task
 
 ### **1. Apache Spark architecture**
 
-━ Task scheduling┄ Resource allocation
+<img width="516" height="532" alt="image" src="https://github.com/user-attachments/assets/22cec2f6-161a-48ab-92fa-72798d58e421" />
 
 ### **2. Main components of Spark architecture**
 
