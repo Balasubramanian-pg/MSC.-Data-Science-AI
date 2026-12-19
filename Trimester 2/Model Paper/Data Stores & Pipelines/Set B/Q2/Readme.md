@@ -20,6 +20,7 @@ A schema defines the structure of data, including column names, data types and r
 ETL and ELT are data integration techniques used to move data from source systems to a target storage system. The main difference is the order in which data is transformed and loaded.
 
 ### **Working process**
+<img width="592" height="358" alt="image" src="https://github.com/user-attachments/assets/a031ed5c-016f-492e-90f5-afe47908499f" />
 
 ### **Difference between ETL and ELT**
 
