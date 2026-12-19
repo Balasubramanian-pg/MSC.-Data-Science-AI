@@ -11,6 +11,7 @@ Integrating data from multiple sources is challenging because each system may st
 ## **b) High-level pipeline architecture (7 Marks)**
 
 The pipeline can be designed using three layers: **Staging, Transformation and Serving.**
+<img width="636" height="636" alt="image" src="https://github.com/user-attachments/assets/f97df440-e032-4ce3-91d7-f08b729d9266" />
 
 ### **Pipeline layers and data stores**
 
