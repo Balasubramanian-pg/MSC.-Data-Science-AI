@@ -12,6 +12,8 @@
 
 The fintech company can use Medallion Architecture with Apache Kafka and Spark Structured Streaming to process large volumes of payment transactions continuously and detect fraudulent activities.
 
+<img width="593" height="553" alt="image" src="https://github.com/user-attachments/assets/8dad504b-d944-4b57-b58c-7f114f090999" />
+
 | Layer     | Purpose                                         | Activities performed                                                                                                           |
 | --------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Ingestion | Collect payment transactions continuously.      | Receive events from mobile apps, POS systems and APIs using Apache Kafka.                                                      |
