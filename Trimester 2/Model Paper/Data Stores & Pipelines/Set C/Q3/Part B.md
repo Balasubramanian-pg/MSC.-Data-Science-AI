@@ -12,9 +12,7 @@
 
 The hospital can use Medallion Architecture to securely collect, store, clean and analyse healthcare data while maintaining patient privacy and historical records.
 
-Security, Governance and Audit Logging
-
-Applied across all layers
+<img width="516" height="516" alt="image" src="https://github.com/user-attachments/assets/6540162e-9093-4b9c-96ee-73117033ea88" />
 
 | Layer     | Purpose                                  | Activities performed                                                                                                     |
 | --------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
