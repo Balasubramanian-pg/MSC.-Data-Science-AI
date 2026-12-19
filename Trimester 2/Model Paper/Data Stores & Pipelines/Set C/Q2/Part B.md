@@ -6,6 +6,8 @@ A **Delta Table** is a table that uses the Delta Lake format to provide reliabil
 
 Delta Tables store actual data in **Parquet files** and maintain a transaction log called `_delta_log`, which records changes made to the table.
 
+<img width="593" height="270" alt="image" src="https://github.com/user-attachments/assets/aef7e941-d1a4-4b49-a94a-42a33dc0dbe0" />
+
 ### **2. ACID transactions**
 
 ACID represents four properties that ensure reliable and consistent data transactions.
