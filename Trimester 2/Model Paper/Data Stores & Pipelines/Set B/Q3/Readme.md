@@ -12,6 +12,8 @@
 
 Medallion Architecture organizes data into three layers: Bronze, Silver and Gold. Each layer progressively improves the quality and usability of data.
 
+<img width="592" height="593" alt="image" src="https://github.com/user-attachments/assets/8a8c0453-8e6f-438e-9af1-4eee8428f4ee" />
+
 | Layer             | Purpose                     | Data stored and processing                                                                                |
 | ----------------- | --------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Bronze (Raw)      | Preserve original data.     | Store raw posts, comments, JSON logs, images, videos and user interactions in a Data Lake.                |
