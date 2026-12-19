@@ -12,6 +12,7 @@ A schema defines the structure of data, including column names, data types and r
 | Example          | Reading raw JSON files using Apache Spark. | Inserting customer records into a MySQL table with predefined columns. |
 
 ### **Working process**
+<img width="592" height="348" alt="image" src="https://github.com/user-attachments/assets/0a8091eb-3d09-40fc-b0dd-c6e67a1addc9" />
 
 **Example:** In Schema-on-Read, a retail company stores raw customer clickstream logs and defines their structure when analysing them. In Schema-on-Write, customer records must follow predefined columns such as CustomerID, Name and Email before being inserted into a database.
 
