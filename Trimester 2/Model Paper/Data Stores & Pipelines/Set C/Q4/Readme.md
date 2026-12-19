@@ -42,6 +42,8 @@ Consider this simple PySpark program that reads sales data, filters records and 
 df = spark.read.csv("sales.csv", header=True)result = df.filter(df.amount > 1000) \           .groupBy("product") \           .count()result.show()
 ```
 
+<img width="516" height="365" alt="image" src="https://github.com/user-attachments/assets/e54a2a2d-f9d8-41bf-87ab-641beb3ba91a" />
+
 This is a simplified execution plan. The actual stages may differ depending on Spark's optimizations.
 
 Let's break down what each operation does.
