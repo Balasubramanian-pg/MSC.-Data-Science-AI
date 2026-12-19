@@ -36,6 +36,8 @@ A **Delta Table** is a table that uses the Delta Lake format to store data in Pa
 
 The transaction log records changes made to the table, providing reliability, version control and transaction management.
 
+<img width="592" height="270" alt="image" src="https://github.com/user-attachments/assets/68985dfa-3768-4820-bba2-59e88e3400cd" />
+
 ### **ACID transactions**
 
 ACID is a set of four properties that ensures data transactions are reliable and consistent.
