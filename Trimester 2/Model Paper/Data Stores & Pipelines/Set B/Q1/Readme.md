@@ -19,6 +19,8 @@ Data storage systems evolved to overcome limitations in storage capacity, data m
 A **Data Lake** is a centralized storage system that stores large amounts of structured, semi-structured and unstructured data in its original format at a relatively low cost.
 
 ### **Architecture of a Data Lake**
+<img width="624" height="602" alt="image" src="https://github.com/user-attachments/assets/b6084348-0f6b-4f7a-bab2-f39b6ba759fe" />
+
 
 | Layer                   | Purpose                                                           | Example technology   |
 | ----------------------- | ----------------------------------------------------------------- | -------------------- |
