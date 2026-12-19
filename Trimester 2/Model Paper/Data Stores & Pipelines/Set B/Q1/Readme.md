@@ -11,6 +11,7 @@ Data storage systems evolved to overcome limitations in storage capacity, data m
 | Distributed Storage Systems | Data is stored across multiple machines to support large-scale storage and parallel processing. | Increased complexity in managing consistency, security and coordination across machines.                             | HDFS, Amazon S3 |
 
 ### **Evolution of data storage**
+<img width="632" height="653" alt="image" src="https://github.com/user-attachments/assets/3f996f9a-fc7a-406c-ab8a-716e41c192a8" />
 
 **Conclusion:** Each storage system was developed to address limitations in earlier approaches. However, these systems coexist today, and NoSQL databases can also use distributed storage.
 
